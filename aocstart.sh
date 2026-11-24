@@ -20,8 +20,10 @@ while [[ $# -gt 0 ]]; do
             cat<<EOF
 Usage: aocstart.sh [options]
 
+Create directory and input files for the problem of the day
+
 Options:
-	-y, --year	specify the year folder (default: current year)
+	-y, --year	specify year folder (default: current year)
 	-d, --day 	specify the day (default: current date)
 	-h, --help	print this string
 EOF
@@ -93,7 +95,7 @@ elapsed_time = end_time - start_time
 print(f'Elapsed time: {elapsed_time:.3f} s')
 EOF
 	echo "Created ${python_file}, ${input_file} and ${test_file}"
-	# bad trick to create new files
-	touch "${input_file}"
+	# trick to create new empty file
 	touch "${test_file}"
+	touch "${input_file}"
 fi
