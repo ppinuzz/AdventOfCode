@@ -8,7 +8,7 @@ Created on Tue Dec  1 08:46:47 2026
 @author: Andrea Pinardi <andreapinardi319@gmail.com>
 """
 
-from timeit import default_timer as timer
+from time import perf_counter
 import math
 
 #filename = 'D1_test.in'
@@ -18,7 +18,7 @@ with open(filename, 'r') as file:
 	# remove trailing '\n' automatically
     data = file.read().splitlines()
 
-start_time = timer()
+start_time = perf_counter()
 
 
 #%% PUZZLE 1
@@ -41,14 +41,19 @@ print(f'{N} most common IDs: {commom_IDs}')
 prod_IDs = math.prod(commom_IDs)
 print(f'Their product: {prod_IDs}') 
 
+elapsed_time_1 = perf_counter() - start_time
+print(f'Elapsed time: {elapsed_time_1:.3f} s')
+
 
 #%% PUZZLE 2
 
+start_time = perf_counter()
 rare_IDs = list(sorted_IDs.keys())[0:N] 
 print(f'{N} least common IDs: {rare_IDs}')
 prod_IDs = math.prod(rare_IDs)
 print(f'Their product: {prod_IDs}') 
 
-end_time = timer()
-elapsed_time = end_time - start_time
-print(f'Elapsed time: {elapsed_time:.3f} s')
+elapsed_time_2 = perf_counter() - start_time
+print(f'Elapsed time: {elapsed_time_2:.3f} s')
+
+print(f'Total time: {elapsed_time_1+elapsed_time_2:.3f} s')

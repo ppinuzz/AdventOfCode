@@ -8,7 +8,7 @@ Created on Wed Dec  2 08:39:09 2026
 @author: Andrea Pinardi <andreapinardi319@gmail.com>
 """
 
-from timeit import default_timer as timer
+from time import perf_counter
 
 #filename = 'D2_test.in'
 filename = 'D2.in'
@@ -19,7 +19,7 @@ with open(filename, 'r') as file:
     # input is a single string => split into chars
     data = list(data[0])
 
-start_time = timer()
+start_time = perf_counter()
 
 
 #%% PUZZLE 1
@@ -46,6 +46,9 @@ def robot_travel(codes, data):
 codes = 'roygbv'
 tot = robot_travel(codes, data)
 print(f'Total travelled distance: {tot}')
+
+elapsed_time_1 =  perf_counter() - start_time
+print(f'Elapsed time: {elapsed_time_1:.3f} s')
 
 
 #%% PUZZLE 2
@@ -81,10 +84,12 @@ def maximise_path_length(codes, data):
     return new_data
 
 
+start_time = perf_counter()
 new_path = maximise_path_length(codes, data)
 new_tot = robot_travel(codes, new_path)
 print(f'Total travelled distance: {new_tot}')
 
-end_time = timer()
-elapsed_time = end_time - start_time
-print(f'Elapsed time: {elapsed_time:.3f} s')
+elapsed_time_2 = perf_counter() - start_time
+print(f'Elapsed time: {elapsed_time_2:.3f} s')
+
+print(f'Total time: {elapsed_time_1+elapsed_time_2:.3f} s')

@@ -77,7 +77,7 @@ Created on ${today}
 @author: Andrea Pinardi <andreapinardi319@gmail.com>
 """
 
-from timeit import default_timer as timer
+from time import perf_counter
 
 filename = 'D${day}_test.in'
 #filename = 'D${day}.in'
@@ -86,13 +86,25 @@ with open(filename, 'r') as file:
 	# remove trailing '\n' automatically
     data = file.read().splitlines()
 
-start_time = timer()
 
+#%% PUZZLE 1
+
+start_time = perf_counter()
 # code...
 
-end_time = timer()
-elapsed_time = end_time - start_time
-print(f'Elapsed time: {elapsed_time:.3f} s')
+elapsed_time_1 =  perf_counter() - start_time
+print(f'Elapsed time: {elapsed_time_1:.3f} s')
+
+
+#%% PUZZLE 2
+
+start_time = perf_counter()
+# code...
+elapsed_time_2 = perf_counter() - start_time
+print(f'Elapsed time: {elapsed_time_2:.3f} s')
+
+print(f'Total time: {elapsed_time_1+elapsed_time_2:.3f} s')
+
 EOF
 	echo "Created ${python_file}, ${input_file} and ${test_file}"
 	# trick to create new empty file
