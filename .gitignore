@@ -17,3 +17,7 @@ __pycache__/
 
 # cookie file
 aoc.cookie
+
+*.csv
+*.xlsx
+*.txt
