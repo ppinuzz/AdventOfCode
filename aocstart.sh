@@ -1,5 +1,14 @@
 #!/usr/bin/bash
 
+# parent directory of this script (can return '.' as path, not the absolute)
+# https://stackoverflow.com/a/1482133/17220538
+SCIPT_DIR=$(dirname $0)
+# to obtain the cookie: F12 on the AoC page (once logged in) > Storage > Cookies > select https://adventofcode.com/ > cookie "session" in the table > copy it and paste it to the text file
+COOKIE_FILE="${SCIPT_DIR}/aoc.cookie"
+
+# read cookie from file
+cookie=$(cat "$COOKIE_FILE")
+
 # check whether the user has provided a -y or --year argument
 year=""
 day=""
@@ -109,5 +118,13 @@ EOF
 	echo "Created ${python_file}, ${input_file} and ${test_file}"
 	# trick to create new empty file
 	touch "${test_file}"
-	touch "${input_file}"
+	echo "Downloading file input from https://adventofcode.com/${year}/day/${day}/input"
+	# -f/--fail: make curl return non-zero exit status for HTTP errors
+	# silence the verbose output (-s/--silent), but show errors (-S/--show-error)
+	# -L/--location: follow HTTP redirects (e.g. "page moved permanently to...")
+	# automatically
+	# -b/--cookie: specify cookie file with syntax "session=cookieFile"
+	# (more general version is -H/--header "HeaderName: value")
+	# -o/--output: write output to file rather than stdout
+	curl --fail --silent --location --show-error --cookie "session=$cookie" https://adventofcode.com/${year}/day/${day}/input --output "${input_file}"
 fi
